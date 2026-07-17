@@ -1,24 +1,33 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #0f172a;
-  --foreground: #f8fafc;
-  --color-primary: #1e293b;
-  --color-secondary: #334155;
-  --color-accent: #22c55e;
-  --color-accent-strong: #16a34a;
-  --color-sun: #f59e0b;
-  --color-surface: rgba(15, 23, 42, 0.74);
-  --color-surface-strong: #111c34;
-  --color-muted: #272f42;
-  --color-border: rgba(148, 163, 184, 0.22);
-  --color-copy: #cbd5e1;
-  --shadow-panel: 0 24px 80px rgba(15, 23, 42, 0.28);
+  --surface-page: #ffffff;
+  --surface-subtle: #f4f6f8;
+  --surface-card: #ffffff;
+  --surface-strong: #101828;
+  --brand-red: #c61f25;
+  --brand-red-strong: #a01318;
+  --brand-orange: #f97316;
+  --brand-orange-soft: #fff1e7;
+  --brand-gray: #d9dee5;
+  --text-strong: #0f172a;
+  --text-muted: #475467;
+  --ring-brand: rgba(198, 31, 37, 0.18);
+}
+
+.dark {
+  --surface-page: #07111f;
+  --surface-subtle: #091423;
+  --surface-card: #0f1729;
+  --surface-strong: #020617;
+  --text-strong: #f8fafc;
+  --text-muted: #cbd5e1;
+  --brand-gray: rgba(148, 163, 184, 0.2);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-body);
   --font-heading: var(--font-heading);
 }
@@ -27,54 +36,63 @@
   box-sizing: border-box;
 }
 
-html {
-  background:
-    radial-gradient(circle at top left, rgba(34, 197, 94, 0.18), transparent 26%),
-    radial-gradient(circle at top right, rgba(245, 158, 11, 0.14), transparent 28%),
-    linear-gradient(180deg, #08101f 0%, #0f172a 38%, #101828 100%);
-}
-
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background:
+    radial-gradient(circle at top left, rgba(249, 115, 22, 0.12), transparent 24%),
+    radial-gradient(circle at top right, rgba(198, 31, 37, 0.12), transparent 28%),
+    var(--surface-subtle);
+  color: var(--text-strong);
   font-family: var(--font-body), sans-serif;
 }
 
-a,
-button {
-  transition:
-    transform 220ms ease,
-    background-color 220ms ease,
-    border-color 220ms ease,
-    color 220ms ease,
-    box-shadow 220ms ease,
-    opacity 220ms ease;
+body {
+  min-height: 100vh;
 }
 
-a:focus-visible,
+.font-heading {
+  font-family: var(--font-heading), sans-serif;
+}
+
+a,
+button,
+input,
+select,
+textarea {
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
 button:focus-visible,
+a:focus-visible,
 input:focus-visible,
-select:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--ring-brand);
+  outline-offset: 2px;
 }
 
 ::selection {
-  background: rgba(34, 197, 94, 0.3);
-  color: #fff;
+  background: rgba(198, 31, 37, 0.18);
+  color: #0f172a;
+}
+
+.site-shell {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.94)),
+    var(--surface-subtle);
+}
+
+.dark .site-shell {
+  background:
+    linear-gradient(180deg, rgba(7, 17, 31, 0.88), rgba(7, 17, 31, 0.96)),
+    var(--surface-subtle);
 }
 
 .text-balance {
   text-wrap: balance;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-  }
 }

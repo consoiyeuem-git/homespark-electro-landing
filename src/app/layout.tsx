@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
 import { Nunito_Sans, Rubik } from "next/font/google";
+import { Footer } from "@/components/footer";
+import { Header } from "@/components/header";
+import { AppProviders } from "@/components/providers/app-providers";
+import { buildMetadata } from "@/lib/seo";
+import { getStoreSettings } from "@/lib/storefront";
 import "./globals.css";
 
 const headingFont = Rubik({
@@ -14,23 +19,34 @@ const bodyFont = Nunito_Sans({
   weight: ["400", "500", "600", "700", "800"],
 });
 
-export const metadata: Metadata = {
-  title: "HomeSpark | Deal Dien Gia Dung Thong Minh",
-  description:
-    "Landing page ban hang do dien, gia dung hien dai voi deal theo mua, giao nhanh va bao hanh ro rang.",
-};
+export const metadata: Metadata = buildMetadata();
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const settings = await getStoreSettings();
+
   return (
     <html
-      lang="en"
+      lang="vi"
       className={`${headingFont.variable} ${bodyFont.variable} h-full scroll-smooth antialiased`}
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full">
+        <AppProviders>
+          <div className="flex min-h-screen flex-col bg-[var(--surface-subtle)] text-slate-900">
+            <Header brandName={settings.brandName} hotline={settings.hotline} />
+            <main className="flex-1">{children}</main>
+            <Footer
+              hotline={settings.hotline}
+              email={settings.email}
+              address={settings.address}
+            />
+          </div>
+        </AppProviders>
+      </body>
     </html>
   );
 }

@@ -1,0 +1,19 @@
+﻿<svg width="1600" height="1200" viewBox="0 0 1600 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g" x1="120" y1="90" x2="1480" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c61f25"/>
+      <stop offset="1" stop-color="#f97316"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1200" rx="64" fill="url(#g)"/>
+  <circle cx="1320" cy="240" r="190" fill="white" fill-opacity="0.12"/>
+  <circle cx="320" cy="980" r="220" fill="white" fill-opacity="0.10"/>
+  <rect x="116" y="120" width="1368" height="960" rx="48" fill="white" fill-opacity="0.10" stroke="white" stroke-opacity="0.22" stroke-width="2"/>
+  <text x="160" y="250" fill="white" font-family="Arial, sans-serif" font-size="42" font-weight="700" letter-spacing="10">DIEN MAY THUY DAM</text>
+  <text x="160" y="380" fill="white" font-family="Arial, sans-serif" font-size="86" font-weight="800">BANNER SERVICE ORANGE</text>
+  <text x="160" y="470" fill="white" fill-opacity="0.82" font-family="Arial, sans-serif" font-size="38" font-weight="600">PROMOTION BANNER</text>
+  <rect x="160" y="580" width="340" height="82" rx="41" fill="white" fill-opacity="0.16"/>
+  <text x="210" y="633" fill="white" font-family="Arial, sans-serif" font-size="30" font-weight="700">SANITY READY</text>
+  <rect x="540" y="580" width="340" height="82" rx="41" fill="white" fill-opacity="0.16"/>
+  <text x="592" y="633" fill="white" font-family="Arial, sans-serif" font-size="30" font-weight="700">NEXTJS 15</text>
+</svg>
